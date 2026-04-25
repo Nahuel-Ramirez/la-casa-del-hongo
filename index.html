@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Casa del Hongo — Tinturas de hongos adaptógenos</title>
+<meta name="description" content="Goteros de 60ml de Melena de León, Cordyceps y Reishi. Hongos adaptógenos para tu bienestar diario.">
+<style>
+  :root{
+    --bg:#f7f3ec;
+    --bg-soft:#efe8db;
+    --cream:#faf7f1;
+    --ink:#2b2a25;
+    --ink-soft:#5a5648;
+    --moss:#5a6b3b;
+    --moss-dark:#3f4d28;
+    --terracotta:#b65b3a;
+    --gold:#b9923c;
+    --line:#d9cfba;
+    --shadow:0 8px 24px rgba(63,77,40,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:.2px;margin:0}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+
+  /* ===== Header ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,243,236,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:1180px;margin:0 auto;padding:18px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand-mark{
+    width:36px;height:36px;border-radius:50%;
+    background:var(--moss-dark);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .brand-name{font-family:Georgia,serif;font-size:18px;color:var(--ink);letter-spacing:1px;text-transform:uppercase}
+  .brand-name span{color:var(--moss-dark);font-style:italic;text-transform:none}
+  nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px}
+  nav a{text-decoration:none;color:var(--ink-soft);transition:color .2s}
+  nav a:hover{color:var(--moss-dark)}
+  .cart-btn{
+    background:var(--moss-dark);color:#fff;border:none;
+    padding:10px 18px;border-radius:999px;cursor:pointer;
+    font-size:14px;display:flex;align-items:center;gap:8px;
+    transition:background .2s;
+  }
+  .cart-btn:hover{background:var(--moss)}
+  .cart-count{
+    background:var(--terracotta);color:#fff;
+    min-width:20px;height:20px;border-radius:10px;
+    font-size:11px;display:flex;align-items:center;justify-content:center;
+    padding:0 6px;font-weight:600;
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    max-width:1180px;margin:0 auto;padding:80px 24px 60px;
+    display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;
+  }
+  .hero-eyebrow{
+    text-transform:uppercase;letter-spacing:3px;font-size:12px;
+    color:var(--moss-dark);margin-bottom:18px;font-weight:600;
+  }
+  .hero h1{font-size:54px;line-height:1.1;margin-bottom:20px;color:var(--ink)}
+  .hero h1 em{color:var(--moss-dark);font-style:italic}
+  .hero p{font-size:17px;color:var(--ink-soft);max-width:520px;margin-bottom:30px}
+  .hero-cta{
+    display:inline-block;background:var(--moss-dark);color:#fff;
+    padding:16px 32px;border-radius:999px;text-decoration:none;
+    font-size:15px;letter-spacing:.5px;transition:transform .2s,background .2s;
+  }
+  .hero-cta:hover{background:var(--moss);transform:translateY(-2px)}
+  .hero-art{
+    position:relative;aspect-ratio:4/5;
+    border-radius:24px;overflow:hidden;
+    box-shadow:0 20px 50px rgba(63,77,40,.18);
+    background:var(--bg-soft);
+  }
+  .hero-art img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-art::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 60%,rgba(63,77,40,.15));
+    pointer-events:none;
+  }
+
+  /* ===== Section ===== */
+  section{max-width:1180px;margin:0 auto;padding:60px 24px}
+  .section-head{text-align:center;margin-bottom:50px}
+  .section-eyebrow{
+    text-transform:uppercase;letter-spacing:3px;font-size:11px;
+    color:var(--gold);font-weight:600;margin-bottom:14px;
+  }
+  .section-head h2{font-size:38px;color:var(--ink);margin-bottom:14px}
+  .section-head p{color:var(--ink-soft);max-width:580px;margin:0 auto;font-size:16px}
+
+  /* ===== Products ===== */
+  .products{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .product{
+    background:var(--cream);border:1px solid var(--line);
+    border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;
+    transition:transform .25s,box-shadow .25s;
+  }
+  .product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .product-art{
+    aspect-ratio:4/5;background:var(--bg);border-radius:14px;margin-bottom:22px;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .product-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+  .product:hover .product-art img{transform:scale(1.04)}
+  .product-tag{
+    display:inline-block;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--gold);margin-bottom:8px;font-weight:600;
+  }
+  .product h3{font-size:24px;margin-bottom:8px;color:var(--ink)}
+  .product .latin{font-style:italic;color:var(--ink-soft);font-size:13px;margin-bottom:14px}
+  .product .desc{color:var(--ink-soft);font-size:14.5px;flex-grow:1;margin-bottom:20px}
+  .benefits{list-style:none;padding:0;margin:0 0 22px 0;font-size:13.5px;color:var(--ink-soft)}
+  .benefits li{padding:4px 0;display:flex;align-items:flex-start;gap:8px}
+  .benefits li::before{content:"◆";color:var(--moss);font-size:9px;margin-top:6px;flex-shrink:0}
+  .product-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+  .price{font-family:Georgia,serif;font-size:24px;color:var(--ink);font-weight:500}
+  .price small{font-size:12px;color:var(--ink-soft);font-weight:400;display:block;margin-top:-4px}
+  .add-btn{
+    background:var(--moss-dark);color:#fff;border:none;
+    padding:12px 18px;border-radius:999px;cursor:pointer;
+    font-size:13.5px;letter-spacing:.5px;transition:background .2s;
+    white-space:nowrap;
+  }
+  .add-btn:hover{background:var(--moss)}
+  .add-btn.added{background:var(--terracotta)}
+
+  /* ===== Why us ===== */
+  .why{background:var(--bg-soft);padding:80px 24px;margin-top:40px}
+  .why-grid{
+    max-width:1180px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:30px;
+  }
+  .why-item{text-align:center;padding:20px}
+  .why-icon{
+    width:56px;height:56px;border-radius:50%;
+    background:var(--cream);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 18px;
+  }
+  .why-item h4{font-size:18px;margin-bottom:8px}
+  .why-item p{color:var(--ink-soft);font-size:14.5px;margin:0}
+
+  /* ===== FAQ ===== */
+  .faq-list{max-width:780px;margin:0 auto}
+  .faq-item{
+    border-bottom:1px solid var(--line);
+  }
+  .faq-q{
+    width:100%;background:none;border:none;cursor:pointer;
+    padding:22px 8px;text-align:left;font-family:Georgia,serif;
+    font-size:18px;color:var(--ink);
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    transition:color .2s;
+  }
+  .faq-q:hover{color:var(--moss-dark)}
+  .faq-q .icon{
+    flex-shrink:0;width:28px;height:28px;border-radius:50%;
+    background:var(--bg-soft);display:flex;align-items:center;justify-content:center;
+    font-size:18px;color:var(--moss-dark);transition:transform .3s,background .2s;
+    font-family:Arial,sans-serif;font-weight:300;line-height:1;
+  }
+  .faq-item.open .faq-q .icon{transform:rotate(45deg);background:var(--moss-dark);color:#fff}
+  .faq-a{
+    max-height:0;overflow:hidden;transition:max-height .35s ease;
+    color:var(--ink-soft);font-size:15px;line-height:1.7;padding:0 8px;
+  }
+  .faq-item.open .faq-a{max-height:400px;padding:0 8px 22px}
+
+  /* ===== Footer ===== */
+  footer{
+    background:var(--moss-dark);color:#dcd5c2;
+    padding:50px 24px 30px;text-align:center;font-size:14px;
+  }
+  footer .brand-name{color:#fff;margin-bottom:10px;display:inline-block}
+  footer p{margin:8px 0;opacity:.85}
+  footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+
+  /* ===== Cart drawer ===== */
+  .cart-overlay{
+    position:fixed;inset:0;background:rgba(43,42,37,.45);
+    opacity:0;pointer-events:none;transition:opacity .3s;z-index:90;
+  }
+  .cart-overlay.open{opacity:1;pointer-events:auto}
+  .cart-drawer{
+    position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100%;
+    background:var(--cream);box-shadow:-10px 0 40px rgba(0,0,0,.15);
+    transform:translateX(100%);transition:transform .35s ease;
+    z-index:100;display:flex;flex-direction:column;
+  }
+  .cart-drawer.open{transform:translateX(0)}
+  .cart-head{
+    padding:22px 24px;border-bottom:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .cart-head h3{font-size:22px}
+  .cart-close{
+    background:none;border:none;font-size:24px;cursor:pointer;
+    color:var(--ink-soft);line-height:1;padding:4px 8px;
+  }
+  .cart-items{flex-grow:1;overflow-y:auto;padding:10px 24px}
+  .cart-empty{text-align:center;padding:60px 20px;color:var(--ink-soft)}
+  .cart-empty svg{margin-bottom:16px;opacity:.4}
+  .cart-item{
+    display:grid;grid-template-columns:60px 1fr auto;gap:14px;
+    padding:18px 0;border-bottom:1px solid var(--line);align-items:center;
+  }
+  .cart-item-img{
+    width:60px;height:60px;background:var(--bg);border-radius:10px;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .cart-item-img img{width:100%;height:100%;object-fit:cover}
+  .cart-item-info h4{font-size:15px;margin-bottom:4px}
+  .cart-item-info .ci-price{font-size:13px;color:var(--ink-soft)}
+  .qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .qty button{
+    width:24px;height:24px;border-radius:50%;border:1px solid var(--line);
+    background:var(--cream);cursor:pointer;font-size:14px;line-height:1;
+    color:var(--ink);
+  }
+  .qty button:hover{background:var(--bg)}
+  .qty span{font-size:14px;min-width:18px;text-align:center}
+  .cart-item-remove{
+    background:none;border:none;cursor:pointer;color:var(--ink-soft);
+    font-size:18px;align-self:flex-start;padding:4px;
+  }
+  .cart-item-remove:hover{color:var(--terracotta)}
+  .cart-foot{padding:22px 24px;border-top:1px solid var(--line);background:var(--bg-soft)}
+  .cart-total{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:18px;font-size:18px;
+  }
+  .cart-total strong{font-family:Georgia,serif;font-size:22px}
+  .checkout-btn{
+    width:100%;padding:16px;border:none;border-radius:999px;
+    background:#25D366;color:#fff;font-size:15px;font-weight:600;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+    gap:10px;transition:background .2s;
+  }
+  .checkout-btn:hover{background:#1ebe5a}
+  .checkout-btn:disabled{background:#bbb;cursor:not-allowed}
+  .cart-note{
+    font-size:12px;color:var(--ink-soft);text-align:center;margin-top:12px;
+  }
+
+  /* ===== Toast ===== */
+  .toast{
+    position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--moss-dark);color:#fff;padding:14px 24px;border-radius:999px;
+    font-size:14px;opacity:0;pointer-events:none;transition:all .3s;z-index:200;
+    box-shadow:0 6px 20px rgba(0,0,0,.2);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ===== Responsive ===== */
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr;padding:50px 24px 30px;text-align:center}
+    .hero-art{order:-1;max-width:280px;margin:0 auto}
+    .hero h1{font-size:38px}
+    .hero p{margin-left:auto;margin-right:auto}
+    .products{grid-template-columns:1fr;gap:20px}
+    .why-grid{grid-template-columns:1fr;gap:20px}
+    nav ul{display:none}
+    .section-head h2{font-size:28px}
+    .cart-drawer{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#" class="brand">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3C7 3 3 7 3 11c0 1 .5 2 2 2h14c1.5 0 2-1 2-2 0-4-4-8-9-8z" fill="#b9923c"/>
+          <rect x="9" y="13" width="6" height="8" rx="1" fill="#dcd5c2"/>
+        </svg>
+      </div>
+      <div class="brand-name">La Casa <span>del Hongo</span></div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#beneficios">Por qué nosotros</a></li>
+        <li><a href="#faq">Preguntas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart(true)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      <span>Carrito</span>
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">Tinturas artesanales · 60ml</div>
+    <h1>Hongos <em>adaptógenos</em> para tu bienestar diario</h1>
+    <p>Extractos concentrados de Melena de León, Cordyceps y Reishi. Elaborados con doble extracción para preservar todos sus principios activos.</p>
+    <a href="#productos" class="hero-cta">Ver productos</a>
+  </div>
+  <div class="hero-art">
+    <img src="familia.png" alt="Goteros de Cordyceps, Melena de León y Reishi 60ml" loading="eager">
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section id="productos">
+  <div class="section-head">
+    <div class="section-eyebrow">Nuestra colección</div>
+    <h2>Tres hongos, infinitos beneficios</h2>
+    <p>Cada gotero contiene 60ml de extracto puro elaborado con hongos cultivados de forma sustentable y alcohol orgánico de grado farmacéutico.</p>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<div class="why" id="beneficios">
+  <div class="section-head">
+    <div class="section-eyebrow">Por qué La Casa del Hongo</div>
+    <h2>Calidad desde la raíz</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5a6b3b" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <h4>Doble extracción</h4>
+      <p>En agua y alcohol para extraer tanto los beta-glucanos como los triterpenos del hongo.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5a6b3b" stroke-width="2">
+          <path d="M20 6L9 17l-5-5"/>
+        </svg>
+      </div>
+      <h4>100% naturales</h4>
+      <p>Sin aditivos, sin conservantes. Solo hongo, agua y alcohol orgánico.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5a6b3b" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <h4>Producción artesanal</h4>
+      <p>Pequeños lotes elaborados a mano con control de calidad en cada etapa.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="section-head">
+    <div class="section-eyebrow">Preguntas frecuentes</div>
+    <h2>Lo que querés saber</h2>
+    <p>Tocá cada pregunta para ver la respuesta. Si tu duda no está acá, escribinos por WhatsApp.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>¿Cómo se toman las tinturas?</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>La dosis recomendada es de 1 a 2 ml (aproximadamente 30 a 60 gotas) por día, idealmente diluidas en un poco de agua, jugo o infusión. Podés tomarla en una sola toma a la mañana o repartida durante el día. Para Reishi, recomendamos tomarla a la noche para potenciar el descanso.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>¿En cuánto tiempo se notan los efectos?</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Los hongos adaptógenos actúan de forma gradual. La mayoría de las personas empiezan a notar cambios entre los 7 y 21 días de uso continuo. Para resultados óptimos, recomendamos tomarlas durante al menos 2 a 3 meses.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>¿Se pueden combinar entre sí?</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Sí, los tres hongos se complementan muy bien. Una combinación habitual es Cordyceps a la mañana (energía), Melena de León al mediodía (concentración) y Reishi a la noche (relax y sueño). También podés usarlas individualmente según tu objetivo.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>¿Cuánto dura un gotero de 60ml?</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Tomando la dosis estándar de 1 a 2 ml por día, un gotero de 60ml rinde aproximadamente entre 30 y 60 días de uso.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>¿Tienen contraindicaciones?</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Si bien son productos naturales y seguros, no se recomiendan durante el embarazo, lactancia, ni en menores de edad sin supervisión profesional. Si estás tomando medicación (especialmente anticoagulantes, inmunosupresores o medicación para la presión), consultá previamente con tu médico.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>¿Cómo conservo el producto?</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Guardalo en un lugar fresco, seco y al resguardo de la luz directa. No es necesario refrigerarlo. Por la presencia de alcohol, el producto se conserva en óptimas condiciones por al menos 2 años desde su elaboración.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>¿Hacen envíos a todo el país?</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Sí, enviamos a todo Argentina por correo o encomienda. Los costos y tiempos de entrega los coordinamos por WhatsApp al momento del pedido. En CABA y GBA también ofrecemos entrega por moto.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>¿Qué métodos de pago aceptan?</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Aceptamos transferencia bancaria, Mercado Pago y efectivo en entregas presenciales. Una vez que armás tu pedido por WhatsApp, te pasamos los datos para coordinar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="contacto">
+  <div class="brand-name">La Casa del Hongo</div>
+  <p>Tinturas de hongos adaptógenos · Hechas en Argentina</p>
+  <p>Pedidos por WhatsApp: <a href="https://wa.me/5491173635082" target="_blank">+54 9 11 7363-5082</a></p>
+  <p style="margin-top:20px;font-size:12px;opacity:.6">© 2026 La Casa del Hongo. Estos productos no reemplazan tratamientos médicos.</p>
+</footer>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="cart-overlay" id="overlay" onclick="toggleCart(false)"></div>
+<aside class="cart-drawer" id="drawer">
+  <div class="cart-head">
+    <h3>Tu carrito</h3>
+    <button class="cart-close" onclick="toggleCart(false)">×</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-foot">
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cart-total">$0</strong>
+    </div>
+    <button class="checkout-btn" id="checkout" onclick="checkout()" disabled>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Finalizar pedido por WhatsApp
+    </button>
+    <p class="cart-note">Te conectamos con WhatsApp para coordinar el pago y envío.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== Productos =====
+const PRODUCTS = [
+  {
+    id: 'melena',
+    name: 'Melena de León',
+    latin: 'Hericium erinaceus',
+    tag: 'Para la mente',
+    price: 22000,
+    image: 'melena_de_leon.png',
+    desc: 'Conocido como el "hongo de la inteligencia", apoya la función cognitiva y la salud del sistema nervioso.',
+    benefits: [
+      'Apoya memoria y concentración',
+      'Estimula el factor de crecimiento nervioso (NGF)',
+      'Promueve la salud del sistema digestivo'
+    ]
+  },
+  {
+    id: 'cordyceps',
+    name: 'Cordyceps',
+    latin: 'Cordyceps militaris',
+    tag: 'Para la energía',
+    price: 25000,
+    image: 'cordyceps.png',
+    desc: 'El hongo de los atletas. Aumenta la resistencia, la energía celular y mejora el rendimiento físico.',
+    benefits: [
+      'Aumenta la energía y resistencia',
+      'Optimiza el uso de oxígeno',
+      'Apoya la libido y vitalidad'
+    ]
+  },
+  {
+    id: 'reishi',
+    name: 'Reishi',
+    latin: 'Ganoderma lucidum',
+    tag: 'Para el equilibrio',
+    price: 22000,
+    image: 'reishi.png',
+    desc: 'El "hongo de la inmortalidad". Adaptógeno por excelencia, ayuda a manejar el estrés y mejora el sueño.',
+    benefits: [
+      'Calma el sistema nervioso',
+      'Mejora la calidad del sueño',
+      'Apoya el sistema inmunológico'
+    ]
+  }
+];
+
+// ===== Estado =====
+let cart = {};
+
+// ===== Render productos =====
+function formatPrice(n){
+  return '$' + n.toLocaleString('es-AR');
+}
+
+function renderProducts(){
+  const container = document.getElementById('products');
+  container.innerHTML = PRODUCTS.map(p => `
+    <article class="product">
+      <div class="product-art"><img src="${p.image}" alt="${p.name} - Tintura madre 60ml" loading="lazy"></div>
+      <div class="product-tag">${p.tag}</div>
+      <h3>${p.name}</h3>
+      <div class="latin">${p.latin}</div>
+      <p class="desc">${p.desc}</p>
+      <ul class="benefits">
+        ${p.benefits.map(b => `<li>${b}</li>`).join('')}
+      </ul>
+      <div class="product-bottom">
+        <div class="price">
+          ${formatPrice(p.price)}
+          <small>Gotero 60ml</small>
+        </div>
+        <button class="add-btn" data-id="${p.id}" onclick="addToCart('${p.id}', this)">Agregar</button>
+      </div>
+    </article>
+  `).join('');
+}
+
+// ===== Carrito =====
+function addToCart(id, btn){
+  cart[id] = (cart[id] || 0) + 1;
+  updateCart();
+  showToast('Agregado al carrito');
+  if(btn){
+    btn.classList.add('added');
+    btn.textContent = '✓ Agregado';
+    setTimeout(()=>{
+      btn.classList.remove('added');
+      btn.textContent = 'Agregar';
+    }, 1400);
+  }
+}
+
+function changeQty(id, delta){
+  cart[id] = (cart[id] || 0) + delta;
+  if(cart[id] <= 0) delete cart[id];
+  updateCart();
+}
+
+function removeItem(id){
+  delete cart[id];
+  updateCart();
+}
+
+function updateCart(){
+  const items = Object.keys(cart);
+  const count = items.reduce((s,id) => s + cart[id], 0);
+  document.getElementById('cart-count').textContent = count;
+
+  const list = document.getElementById('cart-items');
+  if(items.length === 0){
+    list.innerHTML = `
+      <div class="cart-empty">
+        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#5a5648" stroke-width="1.5">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <p>Tu carrito está vacío</p>
+      </div>`;
+  } else {
+    list.innerHTML = items.map(id => {
+      const p = PRODUCTS.find(x => x.id === id);
+      const qty = cart[id];
+      return `
+        <div class="cart-item">
+          <div class="cart-item-img">
+            <img src="${p.image}" alt="${p.name}">
+          </div>
+          <div class="cart-item-info">
+            <h4>${p.name}</h4>
+            <div class="ci-price">${formatPrice(p.price)} c/u</div>
+            <div class="qty">
+              <button onclick="changeQty('${id}',-1)">−</button>
+              <span>${qty}</span>
+              <button onclick="changeQty('${id}',1)">+</button>
+            </div>
+          </div>
+          <button class="cart-item-remove" onclick="removeItem('${id}')" title="Quitar">×</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const total = items.reduce((s,id) => {
+    const p = PRODUCTS.find(x => x.id === id);
+    return s + p.price * cart[id];
+  }, 0);
+  document.getElementById('cart-total').textContent = formatPrice(total);
+  document.getElementById('checkout').disabled = items.length === 0;
+}
+
+function toggleCart(open){
+  document.getElementById('drawer').classList.toggle('open', open);
+  document.getElementById('overlay').classList.toggle('open', open);
+}
+
+// ===== Checkout WhatsApp =====
+function checkout(){
+  const PHONE = '5491173635082';
+  const items = Object.keys(cart);
+  if(items.length === 0) return;
+
+  let msg = '¡Hola! Quiero hacer un pedido en *La Casa del Hongo* 🍄\n\n';
+  let total = 0;
+  items.forEach(id => {
+    const p = PRODUCTS.find(x => x.id === id);
+    const qty = cart[id];
+    const sub = p.price * qty;
+    total += sub;
+    msg += `• ${qty}x ${p.name} (60ml) — ${formatPrice(sub)}\n`;
+  });
+  msg += `\n*Total: ${formatPrice(total)}*\n\n¿Cómo coordinamos pago y envío?`;
+
+  const url = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+// ===== Toast =====
+let toastTimer;
+function showToast(text){
+  const t = document.getElementById('toast');
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 1800);
+}
+
+// ===== FAQ toggle =====
+function toggleFaq(btn){
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  // close all
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  // open clicked one if it wasn't already open
+  if(!wasOpen) item.classList.add('open');
+}
+
+// ===== Init =====
+renderProducts();
+updateCart();
+</script>
+
+</body>
+</html>
